@@ -1,0 +1,524 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Desa Jayamukti</title>
+<style>
+:root {
+ --green:#075b38;--dark:#03432b;--gold:#d6ad45;
+ --bg:#f4f7f5;--white:#fff;--text:#26352c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--green);color:white;padding:16px 6%;
+display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo span{font-size:35px}
+.logo h2{font-size:17px}
+.logo small{color:#d8e9dd}
+nav{background:var(--dark);padding:13px 6%;display:flex;
+gap:20px;overflow-x:auto;position:sticky;top:0;z-index:5}
+nav a{color:white;text-decoration:none;white-space:nowrap;font-size:13px}
+nav a:hover{color:var(--gold)}
+.hero{padding:75px 8%;color:white;background:
+linear-gradient(90deg,#003c28e8,#003c2850),
+url('gambar-desa.jpg') center/cover;min-height:350px}
+.hero h1{font-size:clamp(30px,5vw,48px);max-width:650px}
+.hero p{margin-top:15px;max-width:600px;line-height:1.8}
+.btn{background:var(--gold);color:#173b27;padding:11px 18px;
+border:0;border-radius:6px;text-decoration:none;cursor:pointer;font-weight:bold}
+section{padding:50px 7%;scroll-margin-top:60px}
+.heading{text-align:center;margin-bottom:30px}
+.heading h2{color:var(--green);font-size:28px}
+.heading p{color:#777;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.card{background:white;padding:22px;border-radius:12px;
+box-shadow:0 3px 15px #0000000b}
+.stat{text-align:center;border-bottom:4px solid var(--green)}
+.stat span{font-size:30px}
+.stat h2{font-size:27px;color:var(--green);margin:10px}
+.stat p{color:#777;font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.photo{width:100%;height:280px;object-fit:cover;border-radius:12px}
+.dusun{grid-template-columns:repeat(3,1fr)}
+.person{text-align:center}
+.person img{width:110px;height:110px;border-radius:50%;object-fit:cover}
+.person h3{color:var(--green);margin-top:10px}
+.gallery{grid-template-columns:repeat(3,1fr)}
+.gallery img{width:100%;height:190px;object-fit:cover;border-radius:9px}
+.news h3{color:var(--green);margin:10px 0}
+.news small{color:#888}
+.mapframe{width:100%;height:350px;border:0;border-radius:12px}
+table{width:100%;border-collapse:collapse;background:white}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #ddd;font-size:13px}
+th{background:var(--green);color:white}
+footer{background:var(--dark);color:white;text-align:center;padding:30px}
+footer p{font-size:13px;color:#d0e0d5}
+.admin{background:white;border-radius:12px;padding:22px;margin-top:20px}
+.admin input,.admin select,.admin textarea{
+width:100%;padding:11px;margin:6px 0 14px;
+border:1px solid #ccc;border-radius:6px;font:inherit}
+.admin button{margin:4px}
+.actions{display:flex;flex-wrap:wrap;gap:5px}
+.danger{background:#b82e2e;color:white}
+.secondary{background:#e4eee7;color:#075b38}
+#dashboard{display:none}
+#login{display:none;max-width:430px;margin:40px auto}
+#adminMenu{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+.notice{background:#fff5d9;padding:13px;border-radius:8px;
+color:#6d5316;font-size:13px;margin-bottom:15px}
+@media(max-width:750px){
+ header{flex-direction:column;align-items:flex-start}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .dusun,.gallery{grid-template-columns:repeat(2,1fr)}
+ .two{grid-template-columns:1fr}
+ section{padding:38px 5%}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">
+  <span>🏛️</span>
+  <div>
+   <h2>PEMERINTAH DESA JAYAMUKTI</h2>
+   <small>Kecamatan Pancatengah • Tasikmalaya</small>
+  </div>
+ </div>
+ <a href="#adminLogin" class="btn" onclick="showLogin()">LOGIN ADMIN</a>
+</header>
+
+<nav>
+ <a href="#home">Beranda</a>
+ <a href="#profil">Profil Desa</a>
+ <a href="#organisasi">Perangkat Desa</a>
+ <a href="#berita">Berita</a>
+ <a href="#penduduk">Penduduk</a>
+ <a href="#wilayah">Wilayah Dusun</a>
+ <a href="#peta">Peta Desa</a>
+ <a href="#galeri">Galeri</a>
+</nav>
+
+<div class="hero" id="home">
+ <h1>Selamat Datang di Desa Jayamukti</h1>
+ <p>Website resmi Pemerintah Desa Jayamukti.
+ Media informasi, transparansi pemerintahan,
+ pembangunan dan pelayanan masyarakat.</p>
+ <a class="btn" href="#profil" style="display:inline-block;margin-top:22px">
+  JELAJAHI DESA
+ </a>
+</div>
+
+<section id="profil">
+ <div class="heading">
+  <h2>Profil Desa</h2>
+  <p>Mengenal Desa Jayamukti lebih dekat</p>
+ </div>
+ <div class="two">
+  <img class="photo" src="profil-desa.jpg" alt="Profil Desa">
+  <div>
+   <h2 style="color:var(--green)">Desa Jayamukti</h2>
+   <p style="margin-top:12px;line-height:1.9">
+    Desa Jayamukti merupakan desa di Kecamatan Pancatengah,
+    Kabupaten Tasikmalaya, Provinsi Jawa Barat.
+    Website ini menjadi media informasi dan publikasi
+    pemerintahan serta kegiatan masyarakat desa.
+   </p>
+   <p style="margin-top:12px"><b>Kecamatan:</b> Pancatengah</p>
+   <p><b>Kabupaten:</b> Tasikmalaya</p>
+   <p><b>Provinsi:</b> Jawa Barat</p>
+   <p><b>Luas wilayah:</b> 800 Ha</p>
+   <p><b>Jumlah dusun:</b> 6</p>
+  </div>
+ </div>
+</section>
+
+<section id="organisasi">
+ <div class="heading">
+  <h2>Struktur Organisasi Pemerintahan</h2>
+  <p>Susunan perangkat Pemerintah Desa Jayamukti</p>
+ </div>
+ <div id="orgPublic" class="grid dusun"></div>
+</section>
+
+<section id="berita">
+ <div class="heading">
+  <h2>Berita dan Pengumuman Desa</h2>
+  <p>Informasi terbaru Desa Jayamukti</p>
+ </div>
+ <div id="newsPublic" class="grid dusun"></div>
+</section>
+
+<section id="penduduk">
+ <div class="heading">
+  <h2>Data Kependudukan</h2>
+  <p>Statistik penduduk Desa Jayamukti</p>
+ </div>
+ <div class="grid" id="stats"></div>
+ <div class="card" style="margin-top:20px;overflow-x:auto">
+  <h3 style="color:var(--green);margin-bottom:15px">Data Penduduk Per Dusun</h3>
+  <table>
+   <thead><tr>
+    <th>Nama Dusun</th><th>Laki-laki</th>
+    <th>Perempuan</th><th>Jumlah</th><th>KK</th>
+   </tr></thead>
+   <tbody id="populationTable"></tbody>
+  </table>
+ </div>
+</section>
+
+<section id="wilayah">
+ <div class="heading">
+  <h2>Wilayah Administrasi</h2>
+  <p>Enam dusun Desa Jayamukti</p>
+ </div>
+ <div id="dusunPublic" class="grid dusun"></div>
+</section>
+
+<section id="peta">
+ <div class="heading">
+  <h2>Peta Wilayah Desa</h2>
+  <p>Lokasi Desa Jayamukti, Kecamatan Pancatengah</p>
+ </div>
+ <iframe class="mapframe"
+ src="https://www.google.com/maps?q=Desa+Jayamukti+Pancatengah+Tasikmalaya&output=embed"
+ loading="lazy" allowfullscreen></iframe>
+ <p style="font-size:12px;color:#777;margin-top:8px">
+  Peta pencarian lokasi desa. Batas administrasi dan batas setiap dusun
+  perlu dilengkapi menggunakan data peta resmi.
+ </p>
+</section>
+
+<section id="galeri">
+ <div class="heading">
+  <h2>Galeri Kegiatan Desa</h2>
+  <p>Dokumentasi pembangunan dan aktivitas masyarakat</p>
+ </div>
+ <div id="galleryPublic" class="grid gallery"></div>
+</section>
+
+<footer>
+ <h3>PEMERINTAH DESA JAYAMUKTI</h3>
+ <p>Kecamatan Pancatengah, Kabupaten Tasikmalaya</p>
+ <p>Provinsi Jawa Barat</p>
+ <br>
+ <p>© 2026 Website Resmi Desa Jayamukti</p>
+</footer>
+
+<!-- LOGIN ADMIN -->
+<section id="login">
+ <div class="admin">
+  <h2 style="color:var(--green)">Login Administrator</h2>
+  <p style="font-size:13px;color:#777">Masuk untuk mengelola website desa.</p>
+  <form onsubmit="login(event)">
+   <label>Username</label>
+   <input id="username" required placeholder="Username">
+   <label>Password</label>
+   <input id="password" type="password" required placeholder="Password">
+   <button class="btn" type="submit">MASUK</button>
+   <button class="btn secondary" type="button" onclick="closeLogin()">BATAL</button>
+  </form>
+  <div class="notice">Demo awal: username <b>admin</b>,
+  password <b>admin123</b>. Ganti sistem autentikasi
+  sebelum website dipublikasikan.</div>
+ </div>
+</section>
+
+<!-- DASHBOARD ADMIN -->
+<section id="dashboard">
+ <div class="heading">
+  <h2>Dashboard Administrator</h2>
+  <p>Pengelolaan data Website Desa Jayamukti</p>
+ </div>
+ <div class="admin">
+  <div class="notice">
+   Data demo disimpan pada browser perangkat ini.
+   Belum tersinkronisasi dengan perangkat atau pengunjung lain.
+  </div>
+  <div id="adminMenu">
+   <button class="btn" onclick="panel('profilAdmin')">Profil</button>
+   <button class="btn" onclick="panel('orgAdmin')">Perangkat</button>
+   <button class="btn" onclick="panel('newsAdmin')">Berita</button>
+   <button class="btn" onclick="panel('popAdmin')">Penduduk</button>
+   <button class="btn" onclick="panel('galleryAdmin')">Galeri</button>
+   <button class="btn" onclick="panel('dusunAdmin')">Dusun</button>
+   <button class="btn danger" onclick="logout()">Keluar</button>
+  </div>
+  <div id="adminContent"></div>
+ </div>
+</section>
+
+<script>
+const initial = {
+ profile:{
+  penduduk:53000,laki:2100,perempuan:3200,
+  luas:800,kk:2000,dusun:6
+ },
+ dusun:[
+  "Paseh","Sindangjaya","Tonjong",
+  "Lewihalang","Cibengang","Cipancur"
+ ],
+ population:[
+  {nama:"Paseh",laki:0,perempuan:0,kk:0},
+  {nama:"Sindangjaya",laki:0,perempuan:0,kk:0},
+  {nama:"Tonjong",laki:0,perempuan:0,kk:0},
+  {nama:"Lewihalang",laki:0,perempuan:0,kk:0},
+  {nama:"Cibengang",laki:0,perempuan:0,kk:0},
+  {nama:"Cipancur",laki:0,perempuan:0,kk:0}
+ ],
+ org:[
+  {nama:"Nama Kepala Desa",jabatan:"Kepala Desa",foto:""},
+  {nama:"Nama Sekretaris Desa",jabatan:"Sekretaris Desa",foto:""},
+  {nama:"Nama Perangkat",jabatan:"Kaur Keuangan",foto:""},
+  {nama:"Nama Perangkat",jabatan:"Kaur Tata Usaha dan Umum",foto:""},
+  {nama:"Nama Perangkat",jabatan:"Kaur Perencanaan",foto:""},
+  {nama:"Nama Perangkat",jabatan:"Kasi Pemerintahan",foto:""},
+  {nama:"Nama Perangkat",jabatan:"Kasi Kesejahteraan",foto:""},
+  {nama:"Nama Perangkat",jabatan:"Kasi Pelayanan",foto:""},
+  {nama:"Nama Kepala Dusun",jabatan:"Kepala Dusun Paseh",foto:""},
+  {nama:"Nama Kepala Dusun",jabatan:"Kepala Dusun Sindangjaya",foto:""},
+  {nama:"Nama Kepala Dusun",jabatan:"Kepala Dusun Tonjong",foto:""},
+  {nama:"Nama Kepala Dusun",jabatan:"Kepala Dusun Lewihalang",foto:""},
+  {nama:"Nama Kepala Dusun",jabatan:"Kepala Dusun Cibengang",foto:""},
+  {nama:"Nama Kepala Dusun",jabatan:"Kepala Dusun Cipancur",foto:""}
+ ],
+ news:[],
+ gallery:[]
+};
+
+let db;
+try {
+ db=JSON.parse(localStorage.getItem("jayamuktiDB")) || initial;
+} catch(e) {db=initial;}
+
+function save(){
+ localStorage.setItem("jayamuktiDB",JSON.stringify(db));
+ render();
+}
+
+function render(){
+ const p=db.profile;
+ document.getElementById("stats").innerHTML=[
+  ["👨‍👩‍👧‍👦",p.penduduk.toLocaleString("id-ID"),"Jumlah penduduk"],
+  ["👨",p.laki.toLocaleString("id-ID"),"Laki-laki"],
+  ["👩",p.perempuan.toLocaleString("id-ID"),"Perempuan"],
+  ["🏠",p.kk.toLocaleString("id-ID"),"Kepala keluarga"],
+  ["📐",p.luas+" Ha","Luas wilayah"],
+  ["🏘️",db.dusun.length,"Jumlah dusun"]
+ ].map(x=>`<div class="card stat">
+ <span>${x[0]}</span><h2>${x[1]}</h2><p>${x[2]}</p></div>`).join("");
+
+ document.getElementById("dusunPublic").innerHTML=db.dusun.map(d=>
+ `<div class="card" style="text-align:center">
+ <span style="font-size:32px">🏡</span>
+ <h3 style="color:var(--green)">Dusun ${d}</h3>
+ <p>Desa Jayamukti</p></div>`).join("");
+
+ document.getElementById("populationTable").innerHTML=
+ db.population.map(x=>`<tr><td>${x.nama}</td>
+ <td>${x.laki}</td><td>${x.perempuan}</td>
+ <td>${Number(x.laki)+Number(x.perempuan)}</td>
+ <td>${x.kk}</td></tr>`).join("");
+
+ document.getElementById("orgPublic").innerHTML=db.org.map(x=>
+ `<div class="card person">
+ <img src="${x.foto||'https://placehold.co/150x150?text=Foto'}">
+ <h3>${esc(x.nama)}</h3><p>${esc(x.jabatan)}</p>
+ </div>`).join("");
+
+ document.getElementById("newsPublic").innerHTML=db.news.length?
+ db.news.map(x=>`<div class="card news">
+ <small>${esc(x.tanggal)}</small><h3>${esc(x.judul)}</h3>
+ <p>${esc(x.isi)}</p></div>`).join("") :
+ "<p>Belum ada berita desa yang dipublikasikan.</p>";
+
+ document.getElementById("galleryPublic").innerHTML=db.gallery.length?
+ db.gallery.map(x=>`<div><img src="${x.foto}" alt="${esc(x.judul)}">
+ <p>${esc(x.judul)}</p></div>`).join("") :
+ "<p>Galeri belum tersedia.</p>";
+}
+
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function showLogin(){
+ document.getElementById("login").style.display="block";
+ document.getElementById("login").scrollIntoView();
+}
+function closeLogin(){
+ document.getElementById("login").style.display="none";
+}
+function login(e){
+ e.preventDefault();
+ if(username.value==="admin" && password.value==="admin123"){
+  sessionStorage.setItem("jayamuktiAdmin","yes");
+  closeLogin();
+  document.getElementById("dashboard").style.display="block";
+  panel("profilAdmin");
+  document.getElementById("dashboard").scrollIntoView();
+ }else alert("Username atau password salah!");
+}
+function logout(){
+ sessionStorage.removeItem("jayamuktiAdmin");
+ document.getElementById("dashboard").style.display="none";
+}
+function panel(id){
+ if(!sessionStorage.getItem("jayamuktiAdmin"))return;
+ const el=document.getElementById("adminContent");
+ if(id==="profilAdmin"){
+ el.innerHTML=`<h3>Data Profil dan Statistik</h3>
+ <form onsubmit="updateProfile(event)">
+ ${field("Jumlah penduduk","penduduk")}
+ ${field("Laki-laki","laki")}
+ ${field("Perempuan","perempuan")}
+ ${field("Luas wilayah (Ha)","luas")}
+ ${field("Jumlah KK","kk")}
+ <button class="btn">SIMPAN PROFIL</button></form>
+ <p>Catatan: jumlah penduduk yang dimasukkan harus diverifikasi.</p>`;
+ }
+ if(id==="orgAdmin"){
+ el.innerHTML=`<h3>Kelola Perangkat Desa</h3>
+ <form onsubmit="addOrg(event)">
+ <input id="onama" placeholder="Nama perangkat" required>
+ <input id="ojabatan" placeholder="Jabatan" required>
+ <input id="ofoto" placeholder="URL foto (opsional)">
+ <button class="btn">Tambah Perangkat</button></form>
+ ${db.org.map((x,i)=>`<div class="card">
+ <b>${esc(x.nama)}</b> - ${esc(x.jabatan)}
+ <div class="actions">
+ <button class="btn secondary" onclick="editOrg(${i})">Edit</button>
+ <button class="btn danger" onclick="del('org',${i})">Hapus</button>
+ </div></div>`).join("")}`;
+ }
+ if(id==="newsAdmin"){
+ el.innerHTML=`<h3>Kelola Berita Desa</h3>
+ <form onsubmit="addNews(event)">
+ <input id="ntanggal" type="date" required>
+ <input id="njudul" placeholder="Judul berita" required>
+ <textarea id="nisi" placeholder="Isi berita" required></textarea>
+ <button class="btn">Terbitkan Berita</button></form>
+ ${db.news.map((x,i)=>`<div class="card">
+ <b>${esc(x.judul)}</b><p>${esc(x.tanggal)}</p>
+ <button class="btn danger" onclick="del('news',${i})">Hapus</button>
+ </div>`).join("")}`;
+ }
+ if(id==="popAdmin"){
+ el.innerHTML=`<h3>Data Penduduk Per Dusun</h3>
+ ${db.population.map((x,i)=>`<div class="card">
+ <b>Dusun ${esc(x.nama)}</b>
+ <label>Laki-laki</label>
+ <input id="l${i}" type="number" min="0" value="${x.laki}">
+ <label>Perempuan</label>
+ <input id="p${i}" type="number" min="0" value="${x.perempuan}">
+ <label>Jumlah KK</label>
+ <input id="k${i}" type="number" min="0" value="${x.kk}">
+ <button class="btn" onclick="savePop(${i})">Simpan</button>
+ </div>`).join("")}`;
+ }
+ if(id==="galleryAdmin"){
+ el.innerHTML=`<h3>Kelola Galeri</h3>
+ <form onsubmit="addGallery(event)">
+ <input id="gjudul" placeholder="Judul foto" required>
+ <label>Pilih foto dari perangkat</label>
+ <input id="gfoto" type="file" accept="image/*" required>
+ <button class="btn">Tambah Foto</button></form>
+ ${db.gallery.map((x,i)=>`<div class="card">
+ <img src="${x.foto}" width="100" alt="">
+ <b>${esc(x.judul)}</b>
+ <button class="btn danger" onclick="del('gallery',${i})">Hapus</button>
+ </div>`).join("")}`;
+ }
+ if(id==="dusunAdmin"){
+ el.innerHTML=`<h3>Kelola Nama Dusun</h3>
+ <form onsubmit="addDusun(event)">
+ <input id="dname" placeholder="Nama dusun baru" required>
+ <button class="btn">Tambah Dusun</button></form>
+ ${db.dusun.map((x,i)=>`<div class="card">
+ <b>${esc(x)}</b>
+ <button class="btn secondary" onclick="editDusun(${i})">Edit</button>
+ <button class="btn danger" onclick="del('dusun',${i})">Hapus</button>
+ </div>`).join("")}`;
+ }
+}
+function field(label,id){
+ return `<label>${label}</label><input type="number" min="0" id="f_${id}" value="${db.profile[id]}" required>`;
+}
+function updateProfile(e){
+ e.preventDefault();
+ ["penduduk","laki","perempuan","luas","kk"].forEach(k=>{
+ db.profile[k]=Number(document.getElementById("f_"+k).value);
+ });
+ save();alert("Profil berhasil disimpan.");panel("profilAdmin");
+}
+function addOrg(e){
+ e.preventDefault();
+ db.org.push({nama:onama.value,jabatan:ojabatan.value,foto:ofoto.value});
+ save();panel("orgAdmin");
+}
+function editOrg(i){
+ const x=db.org[i];
+ let n=prompt("Nama perangkat:",x.nama);if(n===null)return;
+ let j=prompt("Jabatan:",x.jabatan);if(j===null)return;
+ let f=prompt("URL foto:",x.foto);if(f===null)return;
+ db.org[i]={nama:n,jabatan:j,foto:f};save();panel("orgAdmin");
+}
+function addNews(e){
+ e.preventDefault();
+ db.news.unshift({tanggal:ntanggal.value,judul:njudul.value,isi:nisi.value});
+ save();panel("newsAdmin");
+}
+function savePop(i){
+ db.population[i].laki=Number(document.getElementById("l"+i).value);
+ db.population[i].perempuan=Number(document.getElementById("p"+i).value);
+ db.population[i].kk=Number(document.getElementById("k"+i).value);
+ save();panel("popAdmin");
+}
+function addDusun(e){
+ e.preventDefault();
+ db.dusun.push(dname.value);
+ db.population.push({nama:dname.value,laki:0,perempuan:0,kk:0});
+ db.profile.dusun=db.dusun.length;
+ save();panel("dusunAdmin");
+}
+function editDusun(i){
+ let n=prompt("Nama dusun baru:",db.dusun[i]);
+ if(!n)return;
+ let old=db.dusun[i];db.dusun[i]=n;
+ const row=db.population.find(x=>x.nama===old);
+ if(row)row.nama=n;
+ save();panel("dusunAdmin");
+}
+function addGallery(e){
+ e.preventDefault();
+ const file=gfoto.files[0];
+ if(!file)return;
+ if(file.size>2*1024*1024){
+ alert("Ukuran foto maksimal 2 MB.");return;
+ }
+ const reader=new FileReader();
+ reader.onload=()=>{
+ db.gallery.push({judul:gjudul.value,foto:reader.result});
+ save();panel("galleryAdmin");
+ };
+ reader.readAsDataURL(file);
+}
+function del(type,i){
+ if(!confirm("Yakin ingin menghapus data ini?"))return;
+ db[type].splice(i,1);
+ if(type==="dusun")db.profile.dusun=db.dusun.length;
+ save();
+ panel(type==="org"?"orgAdmin":
+ type==="news"?"newsAdmin":
+ type==="gallery"?"galleryAdmin":"dusunAdmin");
+}
+render();
+</script>
+</body>
+</html>
