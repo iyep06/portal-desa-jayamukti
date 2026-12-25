@@ -76,10 +76,29 @@ color:#6d5316;font-size:13px;margin-bottom:15px}
  .two{grid-template-columns:1fr}
  section{padding:38px 5%}
 }
+
+/* Tampilan portal desa digital — adaptasi orisinal untuk Jayamukti */
+:root{--green:#075b3b;--dark:#063d2b;--gold:#e2bd62;--bg:#f4f7f5;--text:#25372d}
+body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55}
+.topbar{background:#062f22;color:#d9e9df;padding:8px 6%;display:flex;justify-content:space-between;gap:12px;font-size:12px}
+header{padding:18px 6%;background:linear-gradient(110deg,#075b3b,#08764c)}
+.logo span{background:#ffffff1c;border:1px solid #ffffff35;border-radius:14px;padding:10px}
+.logo h2{letter-spacing:.3px}nav{box-shadow:0 4px 14px #001b1020;gap:22px}
+.hero{position:relative;min-height:440px;padding:80px 8% 115px;background:linear-gradient(90deg,#032e20f2 0%,#064a34d9 48%,#064a3470 100%),url('gambar-desa.jpg') center/cover}
+.hero:before{content:'PEMERINTAH DESA JAYAMUKTI';display:block;color:#e7ca7d;font-size:12px;letter-spacing:2px;font-weight:800;margin-bottom:16px}
+.hero h1{line-height:1.12;max-width:720px}.hero p{font-size:16px;color:#edf7f0}
+.hero-search{max-width:640px;margin-top:30px;background:#ffffffed;color:#26352c;border-radius:13px;padding:15px;box-shadow:0 12px 32px #001b1030}
+.hero-search label{display:block;font-weight:700;margin-bottom:8px}.searchline{display:flex;gap:8px}.searchline input{min-width:0;flex:1;border:1px solid #d7e1da;border-radius:7px;padding:12px;font:inherit}.hero-search small{display:block;color:#68786e;margin-top:7px}
+.quick-section{padding:0 7%;margin-top:-42px;position:relative;z-index:2}.quick-grid{display:grid;grid-template-columns:repeat(6,1fr);background:white;border-radius:14px;box-shadow:0 8px 30px #001b1014;overflow:hidden}.quick-grid a{padding:20px 10px;text-align:center;text-decoration:none;color:#234333;border-right:1px solid #edf1ed;display:flex;flex-direction:column;gap:4px}.quick-grid a:hover{background:#f0f7f2}.quick-grid span{font-size:25px}.quick-grid b{font-size:13px}.quick-grid small{font-size:11px;color:#718077}
+section{padding:58px 7%}.heading{margin-bottom:32px}.heading h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.4px}.heading p{font-size:14px}.card{border:1px solid #e8eee9;box-shadow:0 5px 20px #153c2810;border-radius:14px}.stat{border-bottom:0;border-top:4px solid var(--green)}.stat h2{font-variant-numeric:tabular-nums}.soft-section{background:#edf4ef}.service-grid{grid-template-columns:repeat(4,1fr)}.service-icon{font-size:28px}.service-grid h3,.info-grid h3{font-size:16px;color:var(--green);margin:10px 0}.service-grid p,.info-grid p{font-size:13px;color:#5e6d63}.service-grid small{display:block;color:#7c887f;margin-top:12px;font-size:11px}.info-grid{grid-template-columns:repeat(3,1fr)}.info-grid span{font-size:27px}.section-note{font-size:12px;color:#718077;margin-top:15px}.project-placeholder{display:flex;align-items:center;gap:18px}.project-placeholder>span{font-size:42px}.project-placeholder h3{color:var(--green);margin-bottom:6px}.project-placeholder p{font-size:13px;color:#68786e}.text-link{display:inline-block;color:var(--green);font-weight:700;margin-top:12px;text-decoration:none}
+footer{padding:38px 7%;line-height:1.9}footer h3{letter-spacing:.5px}
+@media(max-width:900px){.quick-grid{grid-template-columns:repeat(3,1fr)}.quick-grid a:nth-child(3){border-right:0}.service-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.topbar{flex-direction:column;gap:2px}.hero{padding:58px 6% 95px;min-height:430px}.quick-section{padding:0 4%;margin-top:-35px}.quick-grid{grid-template-columns:repeat(2,1fr)}.quick-grid a{padding:14px 7px}.quick-grid a:nth-child(2n){border-right:0}.service-grid,.info-grid{grid-template-columns:1fr}.project-placeholder{align-items:flex-start}section{padding:44px 5%}.searchline{flex-direction:column}.searchline .btn{width:100%}}
+
 </style>
 </head>
 <body>
-
+<div class="topbar"><span>Portal Informasi dan Pelayanan Publik Desa Jayamukti</span><span>📍 Pancatengah, Kabupaten Tasikmalaya</span></div>
 <header>
  <div class="logo">
   <span>🏛️</span>
@@ -110,7 +129,24 @@ color:#6d5316;font-size:13px;margin-bottom:15px}
  <a class="btn" href="#profil" style="display:inline-block;margin-top:22px">
   JELAJAHI DESA
  </a>
+
+ <div class="hero-search">
+  <label for="siteSearch">Cari informasi desa</label>
+  <div class="searchline"><input id="siteSearch" type="search" placeholder="Cari berita, profil, layanan, atau informasi…"><button class="btn" type="button" onclick="searchSite()">Cari</button></div>
+  <small>Pencarian akan menyorot bagian website yang sesuai.</small>
+ </div>
 </div>
+
+<section class="quick-section" aria-label="Menu cepat">
+ <div class="quick-grid">
+  <a href="#layanan"><span>📝</span><b>Pelayanan</b><small>Informasi surat</small></a>
+  <a href="#informasi"><span>📄</span><b>Informasi Publik</b><small>Dokumen desa</small></a>
+  <a href="#berita"><span>📰</span><b>Berita Desa</b><small>Kabar dan kegiatan</small></a>
+  <a href="#pembangunan"><span>🏗️</span><b>Pembangunan</b><small>Program desa</small></a>
+  <a href="#penduduk"><span>📊</span><b>Data Desa</b><small>Statistik penduduk</small></a>
+  <a href="#peta"><span>🗺️</span><b>Peta Desa</b><small>Lokasi wilayah</small></a>
+ </div>
+</section>
 
 <section id="profil">
  <div class="heading">
@@ -198,6 +234,39 @@ color:#6d5316;font-size:13px;margin-bottom:15px}
   <p>Dokumentasi pembangunan dan aktivitas masyarakat</p>
  </div>
  <div id="galleryPublic" class="grid gallery"></div>
+</section>
+
+<section id="layanan" class="soft-section">
+ <div class="heading"><h2>Pelayanan Masyarakat</h2><p>Informasi awal persyaratan layanan administrasi Desa Jayamukti</p></div>
+ <div class="grid service-grid">
+  <article class="card"><span class="service-icon">🏠</span><h3>Surat Keterangan Domisili</h3><p>Informasi persyaratan dan alur pengajuan surat domisili.</p><small>Persyaratan dapat dikonfirmasi ke kantor desa.</small></article>
+  <article class="card"><span class="service-icon">🤝</span><h3>Surat Keterangan Tidak Mampu</h3><p>Informasi layanan SKTM dan dokumen pendukung.</p><small>Pengajuan mengikuti verifikasi pemerintah desa.</small></article>
+  <article class="card"><span class="service-icon">🪪</span><h3>Pengantar KTP / KK</h3><p>Informasi pengantar administrasi kependudukan.</p><small>Layanan dokumen kependudukan tetap melalui instansi berwenang.</small></article>
+  <article class="card"><span class="service-icon">🛍️</span><h3>Surat Keterangan Usaha</h3><p>Informasi pengajuan surat keterangan usaha warga.</p><small>Hubungi perangkat desa untuk pemeriksaan persyaratan.</small></article>
+ </div>
+ <p class="section-note">Website ini menampilkan informasi layanan. Pengajuan dan penerbitan dokumen belum dilakukan secara online.</p>
+</section>
+
+<section id="informasi">
+ <div class="heading"><h2>Informasi Publik Desa</h2><p>Dokumen dan informasi yang dapat dipublikasikan kepada masyarakat</p></div>
+ <div class="grid info-grid">
+  <div class="card"><span>📘</span><h3>Peraturan Desa</h3><p>Perdes dan keputusan kepala desa yang telah ditetapkan untuk dipublikasikan.</p></div>
+  <div class="card"><span>💰</span><h3>APBDes</h3><p>Ringkasan anggaran dan realisasi setelah data resmi tersedia.</p></div>
+  <div class="card"><span>📋</span><h3>Rencana Kerja</h3><p>Informasi perencanaan dan program pembangunan desa.</p></div>
+ </div>
+</section>
+
+<section id="pembangunan" class="soft-section">
+ <div class="heading"><h2>Pembangunan Desa</h2><p>Informasi kegiatan pembangunan dan pemberdayaan masyarakat</p></div>
+ <div class="card project-placeholder"><span>🏗️</span><div><h3>Transparansi pembangunan Jayamukti</h3><p>Daftar kegiatan, lokasi, sumber anggaran, dan progres akan ditampilkan setelah data resmi dari pemerintah desa dimasukkan.</p></div></div>
+</section>
+
+<section id="kontak">
+ <div class="heading"><h2>Hubungi Pemerintah Desa</h2><p>Kantor Pemerintah Desa Jayamukti</p></div>
+ <div class="two">
+  <div class="card"><h3>Alamat Kantor Desa</h3><p>Desa Jayamukti, Kecamatan Pancatengah, Kabupaten Tasikmalaya, Jawa Barat.</p><p class="section-note">Nomor telepon, email, dan jam pelayanan dapat ditambahkan setelah dikonfirmasi.</p></div>
+  <div class="card"><h3>Jam Pelayanan</h3><p>Silakan hubungi kantor desa untuk memastikan jadwal pelayanan sebelum berkunjung.</p><a class="text-link" href="#peta">Lihat peta lokasi →</a></div>
+ </div>
 </section>
 
 <footer>
@@ -340,6 +409,16 @@ function render(){
  <p>${esc(x.judul)}</p></div>`).join("") :
  "<p>Galeri belum tersedia.</p>";
 }
+
+function searchSite(){
+ const q=(document.getElementById("siteSearch").value||"").trim().toLowerCase();
+ if(!q){document.getElementById("siteSearch").focus();return;}
+ const targets=[...document.querySelectorAll("section[id],.hero")];
+ const match=targets.find(el=>el.innerText.toLowerCase().includes(q));
+ if(match){match.scrollIntoView({behavior:"smooth",block:"start"});match.style.outline="3px solid #e2bd62";setTimeout(()=>match.style.outline="",1800);}
+ else alert("Informasi belum ditemukan. Silakan coba kata kunci lain.");
+}
+document.getElementById("siteSearch").addEventListener("keydown",e=>{if(e.key==="Enter")searchSite();});
 
 function esc(s){
  return String(s??"").replace(/[&<>"']/g,c=>({
