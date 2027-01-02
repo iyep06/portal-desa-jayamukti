@@ -212,6 +212,32 @@ footer a:hover{color:#f3cf7b}
 .admin{border:1px solid #e3eaf4;box-shadow:0 10px 30px rgba(16,42,82,.07)}
 @media(max-width:750px){nav{gap:17px;padding:13px 5%}.hero{padding:60px 6% 105px}.logo h2{font-size:17px}}
 
+
+/* Finalisasi desain pilihan 1 — GovPortal-inspired, konten lama tetap dipertahankan */
+:root{--green:#163b72;--dark:#102a52;--gold:#e7b84b;--bg:#f5f7fb;--text:#1e293b}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+.topbar{background:#102a52}
+header{background:#fff;border-bottom:1px solid #e5eaf2}
+nav{background:#163b72;position:sticky;top:0;z-index:30;overflow-x:auto;align-items:center}
+nav a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid #e7b84b;outline-offset:3px}
+.nav-dropdown{position:relative}
+.nav-submenu{background:#102a52;border:1px solid #ffffff25;z-index:40}
+.hero{background:linear-gradient(112deg,rgba(10,31,65,.96),rgba(22,59,114,.83) 58%,rgba(32,74,128,.6)),linear-gradient(135deg,#315b8d,#132e58)}
+.hero:after{display:none}
+.quick-grid{background:#fff;border:1px solid #e5eaf2}
+.card,.feature-card{background:#fff}
+section[id]{scroll-margin-top:86px}
+footer{background:#102a52}
+@media(max-width:700px){
+ header{flex-direction:row;align-items:center;justify-content:space-between}
+ .logo{min-width:0}.logo h2{font-size:15px}.logo small{font-size:11px}
+ header>.btn{font-size:11px;padding:9px 12px;white-space:nowrap}
+ nav{gap:18px;white-space:nowrap}
+ .nav-dropdown{display:block}
+ .nav-submenu{position:absolute;top:100%;left:0;min-width:190px}
+ .hero{min-height:430px}
+}
+
 </style>
 </head>
 <body>
