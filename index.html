@@ -238,6 +238,75 @@ footer{background:#102a52}
  .hero{min-height:430px}
 }
 
+
+/* GovPortal-ID — palette dan visual resmi template (adaptasi HTML statis) */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+:root{
+ --color-primary:#1e3a8a;
+ --color-primary-light:#3b82f6;
+ --color-primary-dark:#1e3a5f;
+ --color-accent:#fbbf24;
+ --color-accent-light:#fcd34d;
+ --color-text-main:#1f2937;
+ --color-text-muted:#6b7280;
+ --color-text-inverse:#fff;
+ --color-bg-main:#f8fafc;
+ --color-bg-card:#fff;
+ --color-border:#e2e8f0;
+ --shadow-sm:0 1px 2px rgba(0,0,0,.05);
+ --shadow-md:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -1px rgba(0,0,0,.06);
+ --shadow-lg:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -2px rgba(0,0,0,.05);
+ --radius-md:.5rem;--radius-lg:1rem;--radius-full:9999px;
+ --font-sans:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+ --glass-bg:rgba(255,255,255,.85);
+ --glass-border:rgba(255,255,255,.18);
+ --glass-shadow:0 8px 32px rgba(31,38,135,.07);
+ --green:var(--color-primary);--dark:var(--color-primary-dark);
+ --gold:var(--color-accent);--bg:var(--color-bg-main);--text:var(--color-text-main);
+}
+*{box-sizing:border-box}
+body{font-family:var(--font-sans);background:var(--color-bg-main);color:var(--color-text-main);line-height:1.6;-webkit-font-smoothing:antialiased}
+.topbar{background:var(--color-primary-dark);color:#eaf0ff}
+header{background:#fff;color:var(--color-text-main);border-bottom:1px solid var(--color-border);box-shadow:var(--shadow-sm)}
+.logo h2{color:var(--color-primary-dark)}
+.logo small{color:var(--color-text-muted)}
+nav{background:var(--color-primary);box-shadow:var(--shadow-md)}
+nav a{color:#fff}
+nav a:hover{color:var(--color-accent-light)}
+.nav-submenu{background:var(--color-primary-dark);border:1px solid rgba(255,255,255,.18);box-shadow:var(--shadow-lg)}
+.hero{background:linear-gradient(112deg,rgba(30,58,138,.96),rgba(30,58,138,.83) 58%,rgba(59,130,246,.68)),linear-gradient(135deg,#1e3a8a,#1e3a5f);color:#fff}
+.hero:before,.section-kicker{color:var(--color-accent-light)}
+.hero p{color:#edf2ff}
+.btn,.hero .btn{background:var(--color-accent);color:var(--color-text-main);border:0;border-radius:var(--radius-md);box-shadow:var(--shadow-md);font-weight:700}
+.btn:hover{background:var(--color-accent-light);transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.hero-search{background:var(--glass-bg);border:1px solid var(--glass-border);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--glass-shadow);border-radius:var(--radius-lg)}
+.searchline input,.admin input,.admin select,.admin textarea{border:1px solid var(--color-border);border-radius:var(--radius-md)}
+.quick-grid{background:#fff;border:1px solid var(--color-border);box-shadow:var(--shadow-lg);border-radius:var(--radius-lg)}
+.quick-grid a{color:var(--color-primary-dark);border-color:var(--color-border)}
+.quick-grid a:hover{background:#eff6ff}
+section{scroll-margin-top:84px}
+.heading h2,.person h3,.news h3,.service-grid h3,.info-grid h3,.feature-card h3{color:var(--color-primary)}
+.heading p,.service-grid p,.info-grid p,.feature-card p{color:var(--color-text-muted)}
+.card,.feature-card,.admin{background:var(--color-bg-card);border:1px solid var(--color-border);border-radius:var(--radius-lg);box-shadow:var(--shadow-md)}
+.card:hover,.feature-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.stat{border-top:4px solid var(--color-accent);border-bottom:0}
+.stat h2{color:var(--color-primary)}
+.soft-section{background:#eef2ff}
+.person img{border:3px solid #dbeafe}
+.empty-state{background:#f8fafc;border-color:#cbd5e1;color:var(--color-text-muted)}
+.notice{background:#fffbeb;border:1px solid #fde68a;color:#78350f}
+.secondary{background:#eff6ff;color:var(--color-primary)}
+.danger{background:#b91c1c;color:#fff}
+table{border:1px solid var(--color-border)}
+th{background:var(--color-primary);color:#fff}
+td{border-color:var(--color-border)}
+footer{background:var(--color-primary-dark);color:#fff}
+footer p,footer a{color:#dbeafe}
+footer a:hover{color:var(--color-accent-light)}
+.access-tools button{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);border-radius:var(--radius-md)}
+nav a:focus-visible,.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--color-accent);outline-offset:3px}
+@media(max-width:750px){header{flex-direction:row;align-items:center}.logo h2{font-size:16px}nav{gap:17px}.hero{padding:60px 6% 105px}}
+
 </style>
 </head>
 <body>
